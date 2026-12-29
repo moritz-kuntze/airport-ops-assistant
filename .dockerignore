@@ -1,0 +1,12 @@
+# Not needed in the image, or must never be in it
+.git
+.github
+.venv
+.vscode
+.pytest_cache
+.ruff_cache
+**/__pycache__
+.env
+tests
+scripts
+reports
