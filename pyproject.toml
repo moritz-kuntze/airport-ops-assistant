@@ -7,7 +7,11 @@ authors = [
     { name = "Moritz Kuntze", email = "141057974+moritz-kuntze@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.170.2",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
 
 [project.scripts]
 airport-ops-assistant = "airport_ops_assistant:main"
@@ -27,6 +31,7 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
