@@ -1,6 +1,4 @@
 terraform {
-  required_version = ">= 1.9"
-
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -20,4 +18,8 @@ terraform {
 provider "azurerm" {
   features {}
   subscription_id = var.subscription_id
+
+  # Providers are registered once by hand (Microsoft.App, Microsoft.OperationalInsights).
+  # The CI identity has no subscription-wide rights, so Terraform must not try.
+  resource_provider_registrations = "none"
 }
