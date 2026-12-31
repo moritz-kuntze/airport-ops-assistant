@@ -19,3 +19,5 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     host: str = "127.0.0.1"
     port: int = 8000
+    # Set at image build time from the Git commit; "unknown" when running from source.
+    commit: str = "unknown"
