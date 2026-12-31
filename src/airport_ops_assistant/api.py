@@ -16,6 +16,7 @@ class HealthResponse(BaseModel):
     status: str
     version: str
     environment: str
+    commit: str
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -29,8 +30,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health", tags=["operations"])
     def health() -> HealthResponse:
-        """Tell the platform and monitoring that the service is running."""
-        return HealthResponse(status="ok", version=APP_VERSION, environment=settings.environment)
+        """Tell the platform and monitoring that the service is running, and which build it is."""
+        return HealthResponse(
+            status="ok",
+            version=APP_VERSION,
+            environment=settings.environment,
+            commit=settings.commit,
+        )
 
     return app
 
