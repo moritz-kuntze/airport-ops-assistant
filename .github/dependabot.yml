@@ -20,3 +20,11 @@ updates:
     directory: "/infra"
     schedule:
       interval: "weekly"
+    groups:
+      terraform-providers:
+        update-types: ["minor", "patch"]
+    # Provider majors (e.g. azurerm 5 to 6) are upgraded by hand each quarter:
+    # branch, terraform init -upgrade, plan must show no changes, then ship.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
