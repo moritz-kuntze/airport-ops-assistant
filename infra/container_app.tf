@@ -30,6 +30,11 @@ resource "azurerm_container_app" "app" {
   workload_profile_name        = "Consumption"
   tags                         = local.tags
 
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.app.id]
+  }
+
   template {
     min_replicas = 0
     max_replicas = 1
@@ -43,6 +48,22 @@ resource "azurerm_container_app" "app" {
       env {
         name  = "OPS_ENVIRONMENT"
         value = "azure"
+      }
+
+      env {
+        name  = "OPS_AI_ENDPOINT"
+        value = azurerm_cognitive_account.ai.endpoint
+      }
+
+      env {
+        name  = "OPS_AI_DEPLOYMENT"
+        value = azurerm_cognitive_deployment.classifier.name
+      }
+
+      # Tells the Azure SDK which managed identity to sign in with.
+      env {
+        name  = "AZURE_CLIENT_ID"
+        value = azurerm_user_assigned_identity.app.client_id
       }
 
       liveness_probe {
